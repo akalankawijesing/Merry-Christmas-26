@@ -1,5 +1,5 @@
 <!--
-  Noël Lumière — Interactive Christmas Tree
+  Noël Lumière — Interactive Christmas Tree & Wishing Card
   Author: Akalanka Wijesinghe
   Contact: https://github.com/akalankawijesing
 -->
@@ -105,6 +105,55 @@
       letter-spacing: 0.14em;
       color: var(--text-muted);
       font-weight: 300;
+    }
+
+    /* Personalized greeting banner when opened via ?to=...&from=...&msg=... */
+    .wish-banner {
+      position: fixed;
+      top: clamp(118px, 19vh, 178px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      max-width: min(90vw, 460px);
+      padding: 12px 20px;
+      border-radius: 20px;
+      background: rgba(12, 17, 30, 0.62);
+      border: 1px solid rgba(245, 208, 138, 0.28);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      text-align: center;
+      z-index: 4;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    }
+
+    .wish-banner.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .wish-to {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.18rem;
+      font-style: italic;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .wish-message {
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--text-primary);
+      font-weight: 300;
+    }
+
+    .wish-from {
+      margin-top: 6px;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
     }
 
     .control-bar-wrap {
@@ -261,6 +310,162 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* Wishing card composer modal */
+    .wish-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 4, 10, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 30;
+    }
+
+    .wish-modal-backdrop.open {
+      display: flex;
+    }
+
+    .wish-modal {
+      width: min(100%, 420px);
+      background: rgba(12, 17, 30, 0.9);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 22px 22px 20px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+      color: var(--text-primary);
+      user-select: text;
+    }
+
+    .wish-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .wish-modal-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .wish-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .wish-close:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .wish-field {
+      margin-bottom: 12px;
+    }
+
+    .wish-field label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .wish-field input,
+    .wish-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(6, 10, 20, 0.75);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .wish-field input:focus,
+    .wish-field textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .wish-field textarea {
+      resize: vertical;
+      min-height: 74px;
+    }
+
+    .wish-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .wish-preset-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .wish-preset-btn:hover {
+      color: var(--text-primary);
+      border-color: rgba(245, 208, 138, 0.45);
+    }
+
+    .wish-link-box {
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11px;
+      color: var(--accent);
+      word-break: break-all;
+      margin-bottom: 14px;
+    }
+
+    .wish-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .wish-btn {
+      flex: 1 1 auto;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .wish-btn.primary {
+      background: linear-gradient(135deg, #f5d08a, #c79438);
+      color: #0b1120;
+      border-color: transparent;
+      font-weight: 500;
+    }
+
     @keyframes fadeInDown {
       from { opacity: 0; transform: translateY(-16px); }
       to { opacity: 1; transform: translateY(0); }
@@ -300,6 +505,12 @@
     <p class="subtitle">Drag to orbit · Tap anywhere to scatter stardust</p>
   </header>
 
+  <aside id="wishBanner" class="wish-banner" aria-live="polite">
+    <div id="wishTo" class="wish-to"></div>
+    <div id="wishMessage" class="wish-message"></div>
+    <div id="wishFrom" class="wish-from"></div>
+  </aside>
+
   <div id="toast" class="toast">Classic Gold &amp; Emerald</div>
 
   <div class="control-bar-wrap">
@@ -337,6 +548,14 @@
         <span class="pill-label">Sparkle</span>
       </button>
 
+      <button id="btnCard" class="pill-btn" title="Create &amp; Share Christmas Wish" aria-label="Create Christmas wish link">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 6h16v12H4z" />
+          <path d="M4 7l8 6 8-6" />
+        </svg>
+        <span class="pill-label">Wish Card</span>
+      </button>
+
       <span class="divider"></span>
 
       <button id="btnAudio" class="pill-btn" title="Toggle Music-Box Chimes" aria-label="Toggle music-box chimes">
@@ -348,6 +567,45 @@
         <span class="pill-label">Chimes</span>
       </button>
     </nav>
+  </div>
+
+  <!-- Wish card composer modal -->
+  <div id="wishModal" class="wish-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="wishModalTitle">
+    <div class="wish-modal">
+      <div class="wish-modal-header">
+        <h2 id="wishModalTitle" class="wish-modal-title">Send a Christmas Wish</h2>
+        <button id="wishClose" class="wish-close" aria-label="Close wish composer">&times;</button>
+      </div>
+
+      <div class="wish-presets" aria-label="Quick wish templates">
+        <button type="button" class="wish-preset-btn" data-msg="Wishing you warmth, peace, and bright days ahead.">Warmth &amp; Peace</button>
+        <button type="button" class="wish-preset-btn" data-msg="May your home be filled with laughter, light, and joy.">Joy &amp; Laughter</button>
+        <button type="button" class="wish-preset-btn" data-msg="Merry Christmas &amp; a prosperous New Year!">Classic Merry</button>
+      </div>
+
+      <div class="wish-field">
+        <label for="wishToInput">To</label>
+        <input id="wishToInput" type="text" maxlength="60" placeholder="Friend or family name" />
+      </div>
+
+      <div class="wish-field">
+        <label for="wishFromInput">From</label>
+        <input id="wishFromInput" type="text" maxlength="60" placeholder="Your name" />
+      </div>
+
+      <div class="wish-field">
+        <label for="wishMsgInput">Message</label>
+        <textarea id="wishMsgInput" maxlength="200" placeholder="Write your Christmas wish..."></textarea>
+      </div>
+
+      <div id="wishLinkPreview" class="wish-link-box"></div>
+
+      <div class="wish-actions">
+        <button id="wishCopyBtn" type="button" class="wish-btn primary">Copy Wish Link</button>
+        <button id="wishApplyBtn" type="button" class="wish-btn">Preview on Tree</button>
+        <a id="wishWaBtn" class="wish-btn" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -745,20 +1003,27 @@
         toastTimeout = setTimeout(() => toastEl.classList.remove('visible'), 1700);
       }
 
+      function applyPalette(key, withSparkle = true) {
+        if (!PALETTES[key]) return;
+        currentPaletteKey = key;
+        palette = PALETTES[key];
+
+        document.querySelectorAll('.swatch-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.palette === key);
+        });
+        document.documentElement.style.setProperty('--accent', palette.accent);
+
+        if (withSparkle) {
+          showToast(palette.name);
+          spawnSparkleBurst(width / 2, height * 0.44, 34);
+        }
+      }
+
       document.querySelectorAll('.swatch-btn').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
-          const key = btn.dataset.palette;
-          if (!PALETTES[key]) return;
-          currentPaletteKey = key;
-          palette = PALETTES[key];
-
-          document.querySelectorAll('.swatch-btn').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          document.documentElement.style.setProperty('--accent', palette.accent);
-          showToast(palette.name);
-
-          spawnSparkleBurst(width / 2, height * 0.44, 34);
+          applyPalette(btn.dataset.palette, true);
+          updateWishPreview();
         });
       });
 
@@ -800,6 +1065,127 @@
           showToast('Music Box Playing');
         }
       });
+
+      // Christmas wishing card URL state & composer
+      const wishBanner = document.getElementById('wishBanner');
+      const wishToEl = document.getElementById('wishTo');
+      const wishMessageEl = document.getElementById('wishMessage');
+      const wishFromEl = document.getElementById('wishFrom');
+
+      const wishModal = document.getElementById('wishModal');
+      const btnCard = document.getElementById('btnCard');
+      const wishClose = document.getElementById('wishClose');
+      const wishToInput = document.getElementById('wishToInput');
+      const wishFromInput = document.getElementById('wishFromInput');
+      const wishMsgInput = document.getElementById('wishMsgInput');
+      const wishLinkPreview = document.getElementById('wishLinkPreview');
+      const wishCopyBtn = document.getElementById('wishCopyBtn');
+      const wishApplyBtn = document.getElementById('wishApplyBtn');
+      const wishWaBtn = document.getElementById('wishWaBtn');
+
+      function renderWishBanner(to, from, msg) {
+        const cleanTo = (to || '').trim();
+        const cleanFrom = (from || '').trim();
+        const cleanMsg = (msg || '').trim();
+
+        if (!cleanTo && !cleanFrom && !cleanMsg) {
+          wishBanner.classList.remove('visible');
+          return;
+        }
+
+        wishToEl.textContent = cleanTo ? `For ${cleanTo}` : 'A Christmas Wish';
+        wishMessageEl.textContent = cleanMsg || 'Wishing you warmth, peace, and bright days ahead.';
+        wishFromEl.textContent = cleanFrom ? `With love, ${cleanFrom}` : '';
+        wishBanner.classList.add('visible');
+      }
+
+      function buildWishUrl() {
+        const url = new URL(window.location.href);
+        const params = url.searchParams;
+        const to = wishToInput.value.trim();
+        const from = wishFromInput.value.trim();
+        const msg = wishMsgInput.value.trim();
+
+        if (to) params.set('to', to); else params.delete('to');
+        if (from) params.set('from', from); else params.delete('from');
+        if (msg) params.set('msg', msg); else params.delete('msg');
+        if (currentPaletteKey !== 'gold') params.set('theme', currentPaletteKey); else params.delete('theme');
+
+        return url.toString();
+      }
+
+      function updateWishPreview() {
+        const shareUrl = buildWishUrl();
+        wishLinkPreview.textContent = shareUrl;
+        const to = wishToInput.value.trim();
+        const from = wishFromInput.value.trim();
+        const msg = wishMsgInput.value.trim() || 'Merry Christmas!';
+        const text = `${to ? `For ${to}: ` : ''}${msg}${from ? ` — ${from}` : ''} ${shareUrl}`;
+        wishWaBtn.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      }
+
+      function loadWishFromQuery() {
+        const params = new URLSearchParams(window.location.search);
+        const theme = params.get('theme');
+        if (theme && PALETTES[theme]) {
+          applyPalette(theme, false);
+        }
+
+        const to = params.get('to') || '';
+        const from = params.get('from') || '';
+        const msg = params.get('msg') || '';
+
+        wishToInput.value = to;
+        wishFromInput.value = from;
+        wishMsgInput.value = msg;
+        renderWishBanner(to, from, msg);
+        updateWishPreview();
+      }
+
+      btnCard.addEventListener('click', (e) => {
+        e.stopPropagation();
+        updateWishPreview();
+        wishModal.classList.add('open');
+      });
+
+      wishClose.addEventListener('click', () => wishModal.classList.remove('open'));
+      wishModal.addEventListener('click', (e) => {
+        if (e.target === wishModal) wishModal.classList.remove('open');
+      });
+
+      document.querySelectorAll('.wish-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          wishMsgInput.value = btn.dataset.msg || '';
+          updateWishPreview();
+        });
+      });
+
+      [wishToInput, wishFromInput, wishMsgInput].forEach((input) => {
+        input.addEventListener('input', updateWishPreview);
+      });
+
+      wishApplyBtn.addEventListener('click', () => {
+        const shareUrl = buildWishUrl();
+        history.replaceState(null, '', shareUrl);
+        renderWishBanner(wishToInput.value, wishFromInput.value, wishMsgInput.value);
+        spawnSparkleBurst(width / 2, height * 0.44, 38);
+        wishModal.classList.remove('open');
+        showToast('Wish Applied');
+      });
+
+      wishCopyBtn.addEventListener('click', async () => {
+        const shareUrl = buildWishUrl();
+        history.replaceState(null, '', shareUrl);
+        renderWishBanner(wishToInput.value, wishFromInput.value, wishMsgInput.value);
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          showToast('Wish Link Copied');
+        } catch {
+          showToast('Copy Link Below');
+        }
+      });
+
+      loadWishFromQuery();
 
       function drawBackground() {
         const grad = ctx.createRadialGradient(
@@ -906,11 +1292,6 @@
             wishOrbs[i] = createWishOrb();
             continue;
           }
-
-          const g = ctx.createRadialGradient(x, w.y, 0, x, w.y, w.r * 5);
-          g.addColorStop(0, `rgba(255, 245, 215, ${alpha})`);
-          g.addColorStop(0.35, palette.starGlow.replace('#', '#') + '');
-          g.addColorStop(1, 'rgba(0,0,0,0)');
 
           ctx.globalAlpha = alpha * 0.45;
           ctx.fillStyle = palette.starGlow;
