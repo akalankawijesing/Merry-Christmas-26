@@ -8,7 +8,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Noël Lumière — Interactive Christmas Tree</title>
+  <title>Merry Christmas From Akalanka</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -91,10 +91,10 @@
 
     .title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-size: clamp(1.9rem, 4.8vw, 3.3rem);
       font-weight: 400;
       letter-spacing: 0.06em;
-      line-height: 1.05;
+      line-height: 1.08;
       color: var(--text-primary);
       text-shadow: 0 0 32px rgba(245, 208, 138, 0.28);
     }
@@ -107,7 +107,6 @@
       font-weight: 300;
     }
 
-    /* Personalized greeting banner when opened via ?to=...&from=...&msg=... */
     .wish-banner {
       position: fixed;
       top: clamp(118px, 19vh, 178px);
@@ -310,7 +309,6 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Wishing card composer modal */
     .wish-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -501,7 +499,7 @@
 
   <header class="hero-overlay">
     <div class="eyebrow">Season’s Greetings</div>
-    <h1 class="title">Merry Christmas</h1>
+    <h1 class="title">Joyful Christmas wishes from Akalanka!</h1>
   </header>
 
   <aside id="wishBanner" class="wish-banner" aria-live="polite">
@@ -568,7 +566,6 @@
     </nav>
   </div>
 
-  <!-- Wish card composer modal -->
   <div id="wishModal" class="wish-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="wishModalTitle">
     <div class="wish-modal">
       <div class="wish-modal-header">
@@ -678,7 +675,6 @@
       window.addEventListener('resize', resizeCanvas);
       resizeCanvas();
 
-      // View & camera state
       let autoRotate = true;
       let showSnow = true;
       let rotationY = 0;
@@ -707,7 +703,6 @@
       function buildTree() {
         treeParticles = [];
 
-        // Spiral ribbons
         const spiralStreams = 2;
         const spiralCountPerStream = 280;
         for (let s = 0; s < spiralStreams; s++) {
@@ -734,7 +729,6 @@
           }
         }
 
-        // Inner foliage scatter
         const foliageCount = 520;
         for (let i = 0; i < foliageCount; i++) {
           const t = Math.pow(Math.random(), 0.72);
@@ -756,7 +750,6 @@
           });
         }
 
-        // Ornaments
         const ornamentCount = 68;
         for (let i = 0; i < ornamentCount; i++) {
           const t = rand(0.06, 0.9);
@@ -777,7 +770,6 @@
           });
         }
 
-        // Base ring
         const ringCount = 90;
         for (let i = 0; i < ringCount; i++) {
           const angle = (Math.PI * 2 * i) / ringCount + rand(-0.08, 0.08);
@@ -875,7 +867,6 @@
         }
       }
 
-      // Music-box synth
       let audioCtx = null;
       let audioEnabled = false;
       let chimeTimer = null;
@@ -1051,21 +1042,6 @@
         showToast('Make a Wish ✦');
       });
 
-      const btnAudio = document.getElementById('btnAudio');
-      btnAudio.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (audioEnabled) {
-          stopMusicBox();
-          btnAudio.classList.remove('active');
-          showToast('Chimes Muted');
-        } else {
-          startMusicBox();
-          btnAudio.classList.add('active');
-          showToast('Music Box Playing');
-        }
-      });
-
-      // Christmas wishing card URL state & composer
       const wishBanner = document.getElementById('wishBanner');
       const wishToEl = document.getElementById('wishTo');
       const wishMessageEl = document.getElementById('wishMessage');
@@ -1185,6 +1161,20 @@
       });
 
       loadWishFromQuery();
+
+      const btnAudio = document.getElementById('btnAudio');
+      btnAudio.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (audioEnabled) {
+          stopMusicBox();
+          btnAudio.classList.remove('active');
+          showToast('Chimes Muted');
+        } else {
+          startMusicBox();
+          btnAudio.classList.add('active');
+          showToast('Music Box Playing');
+        }
+      });
 
       function drawBackground() {
         const grad = ctx.createRadialGradient(
